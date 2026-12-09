@@ -59,16 +59,7 @@ public class DrinkBlockItem extends BottleBlockItem implements IHasContainer {
                 return InteractionResult.SUCCESS;
             }
 
-            BlockPlaceContext context2 = new BlockPlaceContext(context);
-            InteractionResult result = this.place(context2);
-
-            if (result.consumesAction()) {
-                if (level.getBlockEntity(context2.getClickedPos()) instanceof DrinkBlockEntity be && be.addItem(stack)) {
-                    be.refresh();
-                }
-            }
-
-            return result;
+            return this.place(new BlockPlaceContext(context));
         }
 
         // 否则尝试喝下去
