@@ -2,10 +2,10 @@ package com.github.ysbbbbbb.kaleidoscopetavern.item;
 
 import com.github.ysbbbbbb.kaleidoscopetavern.api.blockentity.IBarrel;
 import com.github.ysbbbbbb.kaleidoscopetavern.block.brew.DrinkBlock;
-import com.github.ysbbbbbb.kaleidoscopetavern.blockentity.brew.DrinkBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopetavern.datamap.DrinkEffectResolver;
 import com.github.ysbbbbbb.kaleidoscopetavern.init.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -26,7 +26,8 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
@@ -68,13 +69,15 @@ public class DrinkBlockItem extends BottleBlockItem implements IHasContainer {
 
     private boolean tryIncreaseCount(Block self, BlockState state, Level level, BlockPos pos, ItemStack stack, Player player) {
         if (self instanceof DrinkBlock drink && state.is(self) && drink.tryIncreaseCount(level, pos, state, stack)) {
-            SoundType soundType = state.getSoundType(level, pos, player);
-            SoundEvent sound = this.getPlaceSound(state, level, pos, player);
-            level.playSound(
-                    player, pos, sound, SoundSource.BLOCKS,
-                    (soundType.getVolume() + 1) / 2f,
-                    soundType.getPitch() * 0.8f
-            );
+            BlockSoundSet soundType = state.getSounds(level, pos, player);
+            Holder<SoundEvent> sound = this.getPlaceSound(state, level, pos, player);
+            if (sound != null) {
+                level.playSound(
+                        player, pos, sound, SoundSource.BLOCKS,
+                        (soundType.volume() + 1) / 2f,
+                        soundType.pitch() * 0.8f
+                );
+            }
             if (!player.isCreative()) {
                 stack.shrink(1);
             }

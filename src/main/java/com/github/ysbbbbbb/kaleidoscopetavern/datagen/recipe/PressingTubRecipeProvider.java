@@ -19,32 +19,32 @@ public class PressingTubRecipeProvider extends ModRecipeProvider {
     protected void buildRecipes() {
         PressingTubBuilder.builder()
                 .setIngredient(this.items.getOrThrow(TagCommon.FRUITS_GRAPES))
-                .setFluid(ModFluids.GRAPE_JUICE.get())
+                .setFluid(ModFluids.GRAPE_JUICE_TYPE.get())
                 .save(this.output);
 
         PressingTubBuilder.builder()
                 .setIngredient(ModItems.ICE_GRAPE.get())
-                .setFluid(ModFluids.ICE_GRAPE_JUICE.get())
+                .setFluid(ModFluids.ICE_GRAPE_JUICE_TYPE.get())
                 .save(this.output);
 
         PressingTubBuilder.builder()
                 .setIngredient(ModItems.GOLD_GRAPE.get())
-                .setFluid(ModFluids.GOLD_GRAPE_JUICE.get())
+                .setFluid(ModFluids.GOLD_GRAPE_JUICE_TYPE.get())
                 .save(this.output);
 
         PressingTubBuilder.builder()
                 .setIngredient(ModItems.GREEN_GRAPE.get())
-                .setFluid(ModFluids.GREEN_GRAPE_JUICE.get())
+                .setFluid(ModFluids.GREEN_GRAPE_JUICE_TYPE.get())
                 .save(this.output);
 
         PressingTubBuilder.builder()
                 .setIngredient(Items.SWEET_BERRIES)
-                .setFluid(ModFluids.SWEET_BERRIES_JUICE.get())
+                .setFluid(ModFluids.SWEET_BERRIES_JUICE_TYPE.get())
                 .save(this.output);
 
         PressingTubBuilder.builder()
                 .setIngredient(Items.GLOW_BERRIES)
-                .setFluid(ModFluids.GLOW_BERRIES_JUICE.get())
+                .setFluid(ModFluids.GLOW_BERRIES_JUICE_TYPE.get())
                 .save(this.output);
     }
 }

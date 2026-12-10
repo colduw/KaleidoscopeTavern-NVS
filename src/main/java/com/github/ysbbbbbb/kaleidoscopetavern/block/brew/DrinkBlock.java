@@ -96,7 +96,7 @@ public class DrinkBlock extends BottleBlock implements EntityBlock {
                 be.refresh();
                 player.getInventory().placeItemBackInInventory(removeItem, Prediction.SERVER_ONLY);
                 // 播放放置的音效
-                level.playSound(null, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS);
+                level.playSound(null, pos, SoundEvents.GLASS.placeSound().orElseThrow(), SoundSource.BLOCKS);
             }
         }
 

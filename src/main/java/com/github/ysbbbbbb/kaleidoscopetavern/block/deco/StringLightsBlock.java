@@ -26,7 +26,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -34,6 +34,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -84,10 +85,10 @@ public class StringLightsBlock extends HorizontalDirectionalBlock implements Sim
     public StringLightsBlock(Identifier id, @Nullable DyeColor dyeColor) {
         this(Properties.of()
                 .setId(ResourceKey.create(Registries.BLOCK, id))
-                .mapColor(Objects.requireNonNullElse(dyeColor, DyeColor.WHITE))
+                .mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(Objects.requireNonNullElse(dyeColor, DyeColor.WHITE)))
                 .instrument(NoteBlockInstrument.HAT)
                 .strength(0.8F)
-                .sound(SoundType.CHAIN)
+                .sound(BlockSoundSets.CHAIN)
                 .noCollision()
                 .lightLevel(s -> 15), dyeColor);
         this.registerDefaultState(this.stateDefinition.any()
@@ -145,7 +146,7 @@ public class StringLightsBlock extends HorizontalDirectionalBlock implements Sim
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

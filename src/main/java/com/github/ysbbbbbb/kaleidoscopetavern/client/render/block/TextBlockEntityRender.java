@@ -9,6 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
@@ -91,7 +92,7 @@ public abstract class TextBlockEntityRender<T extends TextBlockEntity, S extends
         final int light;
 
         if (state.isGlowing) {
-            textColor = state.color.getTextColor();
+            textColor = AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(state.color);
             boolean drawOutline = isOutlineVisible(state);
             outlineColor = drawOutline ? darkColor : 0;
             light = 0xf000f0;
@@ -134,16 +135,15 @@ public abstract class TextBlockEntityRender<T extends TextBlockEntity, S extends
     }
 
     protected int getDarkColor(DyeColor color, boolean isGlowing) {
-        int textColor = color.getTextColor();
-        if (textColor == DyeColor.BLACK.getTextColor() && isGlowing) {
+        if (color == DyeColor.BLACK && isGlowing) {
             return 0xff_f0ebcc;
         }
-        return ARGB.scaleRGB(textColor, 0.6f);
+
+        return ARGB.scaleRGB(AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(color), 0.6f);
     }
 
     protected boolean isOutlineVisible(S state) {
-        int textColor = state.color.getTextColor();
-        if (textColor == DyeColor.BLACK.getTextColor()) {
+        if (state.color == DyeColor.BLACK) {
             return true;
         }
         Minecraft mc = Minecraft.getInstance();

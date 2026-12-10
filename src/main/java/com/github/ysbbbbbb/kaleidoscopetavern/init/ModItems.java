@@ -121,12 +121,12 @@ public interface ModItems {
     // 果盆
     DeferredItem<Item> PRESSING_TUB = ITEMS.register("pressing_tub", id -> new BlockItem(ModBlocks.PRESSING_TUB.get(), new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
     // 果汁桶
-    DeferredItem<Item> GRAPE_BUCKET = ITEMS.register("grape_bucket", id -> new JuiceBucketItem(id, ModFluids.GRAPE_JUICE));
-    DeferredItem<Item> ICE_GRAPE_BUCKET = ITEMS.register("ice_grape_bucket", id -> new JuiceBucketItem(id, ModFluids.ICE_GRAPE_JUICE));
-    DeferredItem<Item> GOLD_GRAPE_BUCKET = ITEMS.register("gold_grape_bucket", id -> new JuiceBucketItem(id, ModFluids.GOLD_GRAPE_JUICE));
-    DeferredItem<Item> GREEN_GRAPE_BUCKET = ITEMS.register("green_grape_bucket", id -> new JuiceBucketItem(id, ModFluids.GREEN_GRAPE_JUICE));
-    DeferredItem<Item> SWEET_BERRIES_BUCKET = ITEMS.register("sweet_berries_bucket", id -> new JuiceBucketItem(id, ModFluids.SWEET_BERRIES_JUICE));
-    DeferredItem<Item> GLOW_BERRIES_BUCKET = ITEMS.register("glow_berries_bucket", id -> new JuiceBucketItem(id, ModFluids.GLOW_BERRIES_JUICE));
+    DeferredItem<Item> GRAPE_BUCKET = ITEMS.register("grape_bucket", id -> new JuiceBucketItem(id, ModFluids.GRAPE_JUICE_TYPE));
+    DeferredItem<Item> ICE_GRAPE_BUCKET = ITEMS.register("ice_grape_bucket", id -> new JuiceBucketItem(id, ModFluids.ICE_GRAPE_JUICE_TYPE));
+    DeferredItem<Item> GOLD_GRAPE_BUCKET = ITEMS.register("gold_grape_bucket", id -> new JuiceBucketItem(id, ModFluids.GOLD_GRAPE_JUICE_TYPE));
+    DeferredItem<Item> GREEN_GRAPE_BUCKET = ITEMS.register("green_grape_bucket", id -> new JuiceBucketItem(id, ModFluids.GREEN_GRAPE_JUICE_TYPE));
+    DeferredItem<Item> SWEET_BERRIES_BUCKET = ITEMS.register("sweet_berries_bucket", id -> new JuiceBucketItem(id, ModFluids.SWEET_BERRIES_JUICE_TYPE));
+    DeferredItem<Item> GLOW_BERRIES_BUCKET = ITEMS.register("glow_berries_bucket", id -> new JuiceBucketItem(id, ModFluids.GLOW_BERRIES_JUICE_TYPE));
     // 龙头
     DeferredItem<Item> TAP = ITEMS.register("tap", id -> new BlockItem(ModBlocks.TAP.get(), new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
     // 酒桶

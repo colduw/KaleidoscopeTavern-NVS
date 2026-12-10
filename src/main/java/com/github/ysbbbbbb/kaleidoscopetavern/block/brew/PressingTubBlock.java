@@ -4,6 +4,7 @@ import com.github.ysbbbbbb.kaleidoscopetavern.api.blockentity.IPressingTub;
 import com.github.ysbbbbbb.kaleidoscopetavern.blockentity.brew.PressingTubBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -20,6 +21,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -83,7 +85,7 @@ public class PressingTubBlock extends BaseEntityBlock implements SimpleWaterlogg
                 .mapColor(MapColor.WOOD)
                 .instrument(NoteBlockInstrument.GUITAR)
                 .strength(0.8F)
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .ignitedByLava());
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
@@ -225,7 +227,7 @@ public class PressingTubBlock extends BaseEntityBlock implements SimpleWaterlogg
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
@@ -261,7 +263,7 @@ public class PressingTubBlock extends BaseEntityBlock implements SimpleWaterlogg
         }
         // 判断产物是否是铁桶容器的
         FluidStacksResourceHandler fluidHandler = pressingTub.getFluid();
-        Item bucket = fluidHandler.getResource(0).getFluid().getBucket();
+        Item bucket = BuiltInRegistries.ITEM.getValue(fluidHandler.getResource(0).getFluid().getBucket());
         if (bucket instanceof BucketItem) {
             try (Transaction tx = Transaction.openRoot()) {
                 fluidHandler.extract(fluidHandler.getResource(0), IPressingTub.MAX_FLUID_AMOUNT, tx);

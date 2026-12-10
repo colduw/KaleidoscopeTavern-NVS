@@ -15,23 +15,12 @@ import static com.github.ysbbbbbb.kaleidoscopetavern.init.ModFluids.*;
 public class FluidModelsEvent {
     @SubscribeEvent
     public static void onRegisterFluidModels(RegisterFluidModelsEvent event) {
-        event.register(getFluidModel(GRAPE_JUICE_ID), GRAPE_JUICE.get());
-        event.register(getFluidModel(GRAPE_JUICE_ID), FLOWING_GRAPE_JUICE.get());
-
-        event.register(getFluidModel(ICE_GRAPE_JUICE_ID), ICE_GRAPE_JUICE.get());
-        event.register(getFluidModel(ICE_GRAPE_JUICE_ID), FLOWING_ICE_GRAPE_JUICE.get());
-
-        event.register(getFluidModel(GOLD_GRAPE_JUICE_ID), GOLD_GRAPE_JUICE.get());
-        event.register(getFluidModel(GOLD_GRAPE_JUICE_ID), FLOWING_GOLD_GRAPE_JUICE.get());
-
-        event.register(getFluidModel(GREEN_GRAPE_JUICE_ID), GREEN_GRAPE_JUICE.get());
-        event.register(getFluidModel(GREEN_GRAPE_JUICE_ID), FLOWING_GREEN_GRAPE_JUICE.get());
-
-        event.register(getFluidModel(SWEET_BERRIES_JUICE_ID), SWEET_BERRIES_JUICE.get());
-        event.register(getFluidModel(SWEET_BERRIES_JUICE_ID), FLOWING_SWEET_BERRIES_JUICE.get());
-
-        event.register(getFluidModel(GLOW_BERRIES_JUICE_ID), GLOW_BERRIES_JUICE.get());
-        event.register(getFluidModel(GLOW_BERRIES_JUICE_ID), FLOWING_GLOW_BERRIES_JUICE.get());
+        event.register(GRAPE_JUICE_TYPE, getFluidModel(GRAPE_JUICE_ID));
+        event.register(ICE_GRAPE_JUICE_TYPE, getFluidModel(ICE_GRAPE_JUICE_ID));
+        event.register(GOLD_GRAPE_JUICE_TYPE, getFluidModel(GOLD_GRAPE_JUICE_ID));
+        event.register(GREEN_GRAPE_JUICE_TYPE, getFluidModel(GREEN_GRAPE_JUICE_ID));
+        event.register(SWEET_BERRIES_JUICE_TYPE, getFluidModel(SWEET_BERRIES_JUICE_ID));
+        event.register(GLOW_BERRIES_JUICE_TYPE, getFluidModel(GLOW_BERRIES_JUICE_ID));
     }
 
     public static FluidModel.Unbaked getFluidModel(Identifier id) {

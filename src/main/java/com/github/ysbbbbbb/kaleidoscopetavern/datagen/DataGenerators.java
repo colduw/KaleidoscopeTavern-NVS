@@ -32,7 +32,7 @@ public class DataGenerators {
 
         registries.add(ModRecipeGenerator.create());
         registries.add(ModDatapackRegistries.DRINK_EFFECT, DrinkEffectDataProvider::bootstrap);
-        event.createReloadableRegistryObjects(registries);
+        event.getDefaultPackGenerator().createReloadableRegistryObjects(registries);
         event.createBlockAndItemTags(TagBlock::new, TagItem::new);
     }
 }

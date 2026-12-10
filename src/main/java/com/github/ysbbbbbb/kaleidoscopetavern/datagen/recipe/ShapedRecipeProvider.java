@@ -177,7 +177,7 @@ public class ShapedRecipeProvider extends ModRecipeProvider {
                 .pattern("GPG")
                 .pattern("GGG")
                 .define('G', ModItems.GRAPEVINE.get())
-                .define('P', Tags.Items.GLASS_PANES)
+                .define('P', Tags.BlockItems.GLASS_PANES.item())
                 .unlockedBy("has_grapevine", has(ModItems.GRAPEVINE.get()))
                 .save(this.output);
 

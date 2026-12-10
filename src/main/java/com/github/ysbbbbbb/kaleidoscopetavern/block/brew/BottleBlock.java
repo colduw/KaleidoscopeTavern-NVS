@@ -6,17 +6,20 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -52,7 +55,7 @@ public class BottleBlock extends HorizontalDirectionalBlock implements SimpleWat
                 .noOcclusion()
                 .instabreak()
                 .pushReaction(PushReaction.POPPED)
-                .sound(SoundType.GLASS), irregular);
+                .sound(BlockSoundSets.GLASS), irregular);
     }
 
     public BottleBlock(Identifier id) {
@@ -67,10 +70,9 @@ public class BottleBlock extends HorizontalDirectionalBlock implements SimpleWat
 
         // 如果是空手，那么可以尝试取回
         if (level instanceof ServerLevel serverLevel) {
-            getDrops(state, serverLevel, pos, null)
-                    .forEach(stack -> player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY));
+            getDrops(state, serverLevel, pos, null, null, ItemStack.EMPTY).forEach(stack -> player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY));
             level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_ALL);
-            level.playSound(null, pos, SoundType.STONE.getPlaceSound(), player.getSoundSource(), 1.0F, 1.0F);
+            level.playSound(null, pos, SoundEvents.STONE.placeSound().orElseThrow(), player.getSoundSource(), 1.0F, 1.0F);
         }
         return InteractionResult.SUCCESS;
     }
@@ -114,7 +116,7 @@ public class BottleBlock extends HorizontalDirectionalBlock implements SimpleWat
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

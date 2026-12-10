@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -62,7 +62,7 @@ public class GrapeCropBlock extends Block implements BonemealableBlock {
                 .noCollision()
                 .randomTicks()
                 .instabreak()
-                .sound(SoundType.CROP)
+                .sound(BlockSoundSets.CROP)
                 .offsetType(BlockBehaviour.OffsetType.XYZ)
                 .pushReaction(PushReaction.POPPED), probability, shearResult);
     }

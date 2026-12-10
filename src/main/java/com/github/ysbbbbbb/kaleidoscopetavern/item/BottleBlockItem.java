@@ -1,9 +1,12 @@
 package com.github.ysbbbbbb.kaleidoscopetavern.item;
 
 import com.github.ysbbbbbb.kaleidoscopetavern.api.blockentity.IBarrel;
+import com.github.ysbbbbbb.kaleidoscopetavern.block.dispenser.BottleBlockDispenseBehavior;
 import com.github.ysbbbbbb.kaleidoscopetavern.datamap.DrinkEffectResolver;
 import com.github.ysbbbbbb.kaleidoscopetavern.init.ModDataComponents;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -26,7 +29,7 @@ public class BottleBlockItem extends BlockItem {
     }
 
     public BottleBlockItem(Block block, Properties properties) {
-        super(block, properties);
+        super(block, properties.component(DataComponents.DISPENSE_BEHAVIOR, Holder.direct(List.of(new BottleBlockDispenseBehavior()))));
     }
 
     public static ItemStack getMaxLevelDrink(DeferredItem<Item> item) {

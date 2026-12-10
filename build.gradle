@@ -122,19 +122,19 @@ repositories {
 
 dependencies {
     // JEI
-    compileOnly "mezz.jei:jei-26.3-neoforge-api:31.9.0.58"
-    runtimeOnly "mezz.jei:jei-26.3-neoforge:31.9.0.58"
+    compileOnly "mezz.jei:jei-26.4-neoforge-api:32.2.0.2"
+    runtimeOnly "mezz.jei:jei-26.4-neoforge:32.2.0.2"
 
     // EMI
     compileOnly "maven.modrinth:emi:1.1.24+1.21.1+neoforge"
 
     // REI
-    compileOnly "maven.modrinth:cloth-config:26.3.159+neoforge"
-    compileOnly "maven.modrinth:architectury-api:22.0.4+neoforge"
+    compileOnly "maven.modrinth:cloth-config:26.4.162+neoforge"
+    compileOnly "maven.modrinth:architectury-api:23.0.1+neoforge"
     compileOnly "maven.modrinth:rei:26.3.823+neoforge"
 
     // Jade
-    implementation "maven.modrinth:jade:26.3.5+neoforge"
+    implementation "maven.modrinth:jade:26.4.1+neoforge"
 
     // KubeJS
     // compileOnly "dev.latvian.mods:rhino:2101.2.7-build.72"

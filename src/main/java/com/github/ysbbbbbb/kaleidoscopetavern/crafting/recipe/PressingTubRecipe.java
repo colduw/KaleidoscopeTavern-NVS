@@ -2,6 +2,7 @@ package com.github.ysbbbbbb.kaleidoscopetavern.crafting.recipe;
 
 import com.github.ysbbbbbb.kaleidoscopetavern.crafting.serializer.PressingTubRecipeSerializer;
 import com.github.ysbbbbbb.kaleidoscopetavern.init.ModRecipes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
@@ -14,7 +15,7 @@ public class PressingTubRecipe extends SingleItemRecipe {
     private final int fluidAmount;
 
     public PressingTubRecipe(Ingredient ingredient, Fluid fluid, int fluidAmount) {
-        super(EMPTY, ingredient, new ItemStackTemplate(fluid.getBucket()));
+        super(EMPTY, ingredient, new ItemStackTemplate(BuiltInRegistries.ITEM.getValue(fluid.getBucket())));
         this.fluid = fluid;
         this.fluidAmount = fluidAmount;
     }

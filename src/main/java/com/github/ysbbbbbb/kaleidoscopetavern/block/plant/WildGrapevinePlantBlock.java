@@ -10,6 +10,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.BlockUtil;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -25,7 +26,7 @@ public class WildGrapevinePlantBlock extends GrowingPlantBodyBlock {
                         .mapColor(MapColor.PLANT)
                         .noCollision()
                         .instabreak()
-                        .sound(SoundType.CAVE_VINES)
+                        .sound(BlockSoundSets.CAVE_VINES)
                         .pushReaction(PushReaction.POPPED),
                 Direction.DOWN, SHAPE, false);
     }

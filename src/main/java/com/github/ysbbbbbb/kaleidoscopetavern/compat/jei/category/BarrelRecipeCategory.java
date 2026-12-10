@@ -16,6 +16,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeHolderType;
 import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -62,7 +63,7 @@ public class BarrelRecipeCategory implements IRecipeCategory<RecipeHolder<Barrel
             offsetX += 18;
         }
 
-        ItemStack fluidStack = new ItemStack(recipe.fluid().getBucket(), 4);
+        ItemStack fluidStack = new ItemStack(BuiltInRegistries.ITEM.getValue(recipe.fluid().getBucket()), 4);
         builder.addSlot(RecipeIngredientRole.INPUT, 10, 9).add(fluidStack);
 
         builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, 84, 117).add(recipe.carrier());

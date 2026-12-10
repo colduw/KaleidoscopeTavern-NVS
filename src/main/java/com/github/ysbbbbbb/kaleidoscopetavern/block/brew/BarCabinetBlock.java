@@ -21,6 +21,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -43,7 +44,7 @@ public class BarCabinetBlock extends BaseEntityBlock {
                 .setId(ResourceKey.create(Registries.BLOCK, id))
                 .mapColor(MapColor.WOOD)
                 .strength(2.5F)
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .noOcclusion()
                 .ignitedByLava());
         this.registerDefaultState(this.stateDefinition.any()
@@ -76,7 +77,7 @@ public class BarCabinetBlock extends BaseEntityBlock {
         if (level.getBlockEntity(pos) instanceof BarCabinetBlockEntity barCabinet
             && this.onClick(barCabinet, player, stack, isLeftSide)) {
             float pitch = stack.isEmpty() ? level.getRandom().nextFloat() * 0.2F + 0.8F : level.getRandom().nextFloat() * 0.2F + 0.2F;
-            level.playSound(null, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS,
+            level.playSound(null, pos, SoundEvents.GLASS.placeSound().orElseThrow(), SoundSource.BLOCKS,
                     level.getRandom().nextFloat() * 0.2F + 0.8F, pitch);
             return InteractionResult.SUCCESS;
         }

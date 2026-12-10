@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
@@ -421,12 +422,12 @@ public interface ModBlocks {
     ).build(id));
 
     // BlockEntity
-    Supplier<BlockEntityType<ChalkboardBlockEntity>> CHALKBOARD_BE = BLOCK_ENTITIES.register(
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<ChalkboardBlockEntity>> CHALKBOARD_BE = BLOCK_ENTITIES.register(
             "chalkboard", () -> new BlockEntityType<>(ChalkboardBlockEntity::new, CHALKBOARD.get())
     );
 
 
-    Supplier<BlockEntityType<BarStoolBlockEntity>> BAR_STOOL_BE = BLOCK_ENTITIES.register(
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<BarStoolBlockEntity>> BAR_STOOL_BE = BLOCK_ENTITIES.register(
             "bar_stool", () -> new BlockEntityType<>(BarStoolBlockEntity::new,
                     BLUE_BAR_STOOL.get(),
                     GREEN_BAR_STOOL.get(),
@@ -446,7 +447,7 @@ public interface ModBlocks {
                     RED_BAR_STOOL.get())
     );
 
-    Supplier<BlockEntityType<SandwichBlockEntity>> SANDWICH_BOARD_BE = BLOCK_ENTITIES.register(
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<SandwichBlockEntity>> SANDWICH_BOARD_BE = BLOCK_ENTITIES.register(
             "sandwich_board", () -> new BlockEntityType<>(SandwichBlockEntity::new,
                     BASE_SANDWICH_BOARD.get(),
                     GRASS_SANDWICH_BOARD.get(),
@@ -465,7 +466,7 @@ public interface ModBlocks {
             )
     );
 
-    Supplier<BlockEntityType<PressingTubBlockEntity>> PRESSING_TUB_BE = BLOCK_ENTITIES.register(
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<PressingTubBlockEntity>> PRESSING_TUB_BE = BLOCK_ENTITIES.register(
             "pressing_tub", () -> new BlockEntityType<>(PressingTubBlockEntity::new, PRESSING_TUB.get())
     );
 
@@ -481,7 +482,7 @@ public interface ModBlocks {
             )
     );
 
-    Supplier<BlockEntityType<BarrelBlockEntity>> BARREL_BE = BLOCK_ENTITIES.register(
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<BarrelBlockEntity>> BARREL_BE = BLOCK_ENTITIES.register(
             "barrel", () -> new BlockEntityType<>(BarrelBlockEntity::new, BARREL.get())
     );
 
@@ -489,7 +490,7 @@ public interface ModBlocks {
             "tap", () -> new BlockEntityType<>(TapBlockEntity::new, TAP.get())
     );
 
-    Supplier<BlockEntityType<BarCabinetBlockEntity>> BAR_CABINET_BE = BLOCK_ENTITIES.register(
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<BarCabinetBlockEntity>> BAR_CABINET_BE = BLOCK_ENTITIES.register(
             "bar_cabinet", () -> new BlockEntityType<>(BarCabinetBlockEntity::new, BAR_CABINET.get(), GLASS_BAR_CABINET.get())
     );
 }

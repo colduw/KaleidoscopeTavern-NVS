@@ -19,7 +19,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.GrowingPlantHeadBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -44,7 +44,7 @@ public class WildGrapevineBlock extends GrowingPlantHeadBlock {
                         .randomTicks()
                         .noCollision()
                         .instabreak()
-                        .sound(SoundType.CAVE_VINES)
+                        .sound(BlockSoundSets.CAVE_VINES)
                         .pushReaction(PushReaction.POPPED)
                 , Direction.DOWN, SHAPE, false, 0.15);
         this.registerDefaultState(this.stateDefinition.any()

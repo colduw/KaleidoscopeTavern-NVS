@@ -5,6 +5,7 @@ import com.github.ysbbbbbb.kaleidoscopetavern.crafting.recipe.PressingTubRecipe;
 import com.github.ysbbbbbb.kaleidoscopetavern.crafting.serializer.PressingTubRecipeSerializer;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -63,7 +64,7 @@ public class PressingTubBuilder implements RecipeBuilder {
 
     @Override
     public ResourceKey<Recipe<?>> defaultId() {
-        ItemStackTemplate stack = new ItemStackTemplate(this.fluid.getBucket());
+        ItemStackTemplate stack = new ItemStackTemplate(BuiltInRegistries.ITEM.getValue(this.fluid.getBucket()));
         String path = RecipeBuilder.getDefaultRecipeId(stack).identifier().getPath();
         Identifier filePath = KaleidoscopeTavern.modLoc(NAME + "/" + path);
         return ResourceKey.create(Registries.RECIPE, filePath);

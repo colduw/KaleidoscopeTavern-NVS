@@ -37,11 +37,10 @@ public record BarrelRecipe(
         boolean emptyIngredients = this.ingredients.stream().allMatch(Ingredient::isEmpty);
         // 如果全为空
         if (emptyIngredients) {
-            return container.getFluid().isSame(this.fluid) && container.itemsIsEmpty();
+            return container.getFluid() == this.fluid && container.itemsIsEmpty();
         }
         // 否则匹配输入的流体和物品
-        return container.getFluid().isSame(this.fluid)
-               && RecipeMatcher.findMatches(container.getItems(), ingredients) != null;
+        return container.getFluid() == this.fluid && RecipeMatcher.findMatches(container.getItems(), ingredients) != null;
     }
 
     @Override

@@ -30,7 +30,6 @@ public class KaleidoscopeTavern {
         ModRecipes.RECIPE_BOOK_CATEGORIES.register(modEventBus);
 
         ModTreeDecoratorTypes.TREE_DECORATOR_TYPES.register(modEventBus);
-        ModFluids.FLUID_TYPES.register(modEventBus);
         ModFluids.FLUIDS.register(modEventBus);
         ModParticles.PARTICLES.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);

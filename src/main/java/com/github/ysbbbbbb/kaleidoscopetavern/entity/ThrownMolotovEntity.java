@@ -90,7 +90,7 @@ public class ThrownMolotovEntity extends ThrowableProjectile {
             this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
                     SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 2.0F, 1.0F);
             this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                    SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 2.0F, 1.0F);
+                    SoundEvents.GLASS.breakSound().orElseThrow(), SoundSource.BLOCKS, 2.0F, 1.0F);
 
             if (this.level() instanceof ServerLevel serverLevel) {
                 serverLevel.sendParticles(ParticleTypes.FLAME,

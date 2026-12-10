@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import org.joml.Matrix4f;
@@ -27,7 +26,7 @@ public class RenderUtils {
         FluidModel model = Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(fluidState);
         TextureAtlasSprite sprite = model.stillMaterial().sprite();
         int color = model.fluidTintSource() != null ? model.fluidTintSource().color(fluidState) : -1;
-        renderSurface(pose, vertexConsumer, sprite, color, light, Mth.clamp(size, 1, 16), y);
+        renderSurface(pose, vertexConsumer, sprite, color, light, Math.clamp(size, 1, 16), y);
     }
 
     /**

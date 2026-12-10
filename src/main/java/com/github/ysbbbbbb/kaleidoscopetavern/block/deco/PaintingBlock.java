@@ -13,7 +13,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.*;
@@ -41,7 +41,7 @@ public class PaintingBlock extends HorizontalDirectionalBlock implements SimpleW
                 .mapColor(MapColor.WOOD)
                 .instrument(NoteBlockInstrument.HAT)
                 .strength(0.8F)
-                .sound(SoundType.WOOD)
+                .sound(BlockSoundSets.WOOD)
                 .noOcclusion()
                 .overrideDescription("block.kaleidoscope_tavern.painting"));
         this.registerDefaultState(this.stateDefinition.any()
@@ -88,7 +88,7 @@ public class PaintingBlock extends HorizontalDirectionalBlock implements SimpleW
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

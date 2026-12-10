@@ -216,7 +216,7 @@ public class PressingTubBlockEntity extends BaseBlockEntity implements IPressing
                     worldPosition.getX() + 0.5,
                     worldPosition.getY() + 0.5,
                     worldPosition.getZ() + 0.5,
-                    SoundEvents.SLIME_BLOCK_FALL,
+                    SoundEvents.SLIME_BLOCK.fallSound().orElseThrow(),
                     SoundSource.BLOCKS,
                     0.5F + random.nextFloat(),
                     random.nextFloat() * 0.3F + 0.7F);
@@ -248,7 +248,7 @@ public class PressingTubBlockEntity extends BaseBlockEntity implements IPressing
                     worldPosition.getX() + 0.5,
                     worldPosition.getY() + 0.5,
                     worldPosition.getZ() + 0.5,
-                    SoundEvents.WOOD_FALL,
+                    SoundEvents.WOOD.fallSound().orElseThrow(),
                     SoundSource.BLOCKS,
                     0.5F + random.nextFloat(),
                     random.nextFloat() * 0.3F + 0.7F);
@@ -282,7 +282,7 @@ public class PressingTubBlockEntity extends BaseBlockEntity implements IPressing
                     worldPosition.getX() + 0.5,
                     worldPosition.getY() + 0.5,
                     worldPosition.getZ() + 0.5,
-                    SoundEvents.HONEY_BLOCK_HIT,
+                    SoundEvents.HONEY_BLOCK.hitSound().orElseThrow(),
                     SoundSource.BLOCKS,
                     0.5F + random.nextFloat(),
                     random.nextFloat() * 0.3F + 0.7F);
