@@ -56,17 +56,17 @@ public class AddFeaturesEvent {
         Feature configuredFeature = holder.get().value();
         if (configuredFeature instanceof TreeFeature treeConfiguration) {
             // 因为原 list 是 ImmutableList，所以只能复制一份新的 list 出来添加装饰器
-            treeConfiguration = new TreeFeature(
-                treeConfiguration.trunkProvider(),
-                treeConfiguration.trunkPlacer(),
-                treeConfiguration.foliageProvider(),
-                treeConfiguration.foliagePlacer(),
-                treeConfiguration.rootPlacer(),
-                treeConfiguration.minimumSize(),
-                ImmutableList.<TreeDecorator>builder().addAll(treeConfiguration.decorators()).add(new WildGrapevineDecorator(probability, maxVineCount, vineChainLength)).build(),
-                treeConfiguration.ignoreVines(),
-                treeConfiguration.belowTrunkProvider()
-            );
+            holder.get().bindValue(new TreeFeature(
+                    treeConfiguration.trunkProvider(),
+                    treeConfiguration.trunkPlacer(),
+                    treeConfiguration.foliageProvider(),
+                    treeConfiguration.foliagePlacer(),
+                    treeConfiguration.rootPlacer(),
+                    treeConfiguration.minimumSize(),
+                    ImmutableList.<TreeDecorator>builder().addAll(treeConfiguration.decorators()).add(new WildGrapevineDecorator(probability, maxVineCount, vineChainLength)).build(),
+                    treeConfiguration.ignoreVines(),
+                    treeConfiguration.belowTrunkProvider()
+            ));
         }
     }
 }

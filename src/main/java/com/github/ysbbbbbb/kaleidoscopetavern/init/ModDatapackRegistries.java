@@ -17,8 +17,9 @@ public final class ModDatapackRegistries {
     }
 
     private static void registerDatapackRegistries(NewDatapackRegistryEvent event) {
-        event.reloadableRegistry(
+        event.worldRegistry(
                 DRINK_EFFECT,
+                DrinkEffectData.DIRECT_CODEC,
                 DrinkEffectData.DIRECT_CODEC
         );
     }
