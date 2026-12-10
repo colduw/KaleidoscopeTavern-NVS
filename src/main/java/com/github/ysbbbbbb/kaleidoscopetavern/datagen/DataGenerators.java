@@ -31,7 +31,7 @@ public class DataGenerators {
         event.createProvider(SoundDefinitionsGenerator::new);
 
         registries.add(ModRecipeGenerator.create());
-        registries.add(ModDatapackRegistries.DRINK_EFFECT, DrinkEffectDataProvider::bootstrap);
+        event.getDefaultPackGenerator().createWorldRegistryObjects(new RegistrySetBuilder().add(ModDatapackRegistries.DRINK_EFFECT, DrinkEffectDataProvider::bootstrap));
         event.getDefaultPackGenerator().createReloadableRegistryObjects(registries);
         event.createBlockAndItemTags(TagBlock::new, TagItem::new);
     }
